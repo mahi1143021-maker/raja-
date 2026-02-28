@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ad Maths & English Academy</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+body{
+    font-family:'Poppins',sans-serif;
+    background:#f4f6f9;
+    scroll-behavior:smooth;
+}
+
+/* HERO */
+.hero{
+    height:100vh;
+    background:linear-gradient(135deg,#0d47a1,#1976d2);
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    color:white;
+    padding:20px;
+}
+.hero h1{
+    font-family:'Montserrat',sans-serif;
+    font-size:48px;
+    animation:slideDown 1.5s ease;
+}
+.hero p{
+    margin:15px 0;
+    font-size:18px;
+}
+.hero button{
+    padding:12px 28px;
+    border:none;
+    border-radius:30px;
+    background:#ff9800;
+    color:white;
+    cursor:pointer;
+    transition:0.3s;
+}
+.hero button:hover{
+    transform:scale(1.1);
+}
+
+/* SECTIONS */
+section{
+    padding:70px 20px;
+    text-align:center;
+}
+h2{
+    font-family:'Montserrat',sans-serif;
+    color:#0d47a1;
+    margin-bottom:30px;
+}
+
+/* CARDS */
+.card-container{
+    display:flex;
+    justify-content:center;
+    gap:25px;
+    flex-wrap:wrap;
+}
+.card{
+    background:white;
+    padding:25px;
+    width:260px;
+    border-radius:15px;
+    box-shadow:0 5px 15px rgba(0,0,0,0.1);
+    transition:0.3s;
+}
+.card:hover{
+    transform:translateY(-10px);
+}
+
+/* DEMO */
+.demo{
+    background:#1976d2;
+    color:white;
+    font-size:22px;
+    font-weight:bold;
+}
+
+/* REVIEWS */
+.review-wrapper{
+    overflow:hidden;
+}
+.review-container{
+    display:flex;
+    gap:20px;
+    animation:scrollReview 18s linear infinite;
+}
+.review{
+    min-width:250px;
+    background:white;
+    padding:20px;
+    border-radius:10px;
+    box-shadow:0 5px 10px rgba(0,0,0,0.1);
+}
+
+/* FORM */
+form{
+    max-width:400px;
+    margin:auto;
+    display:flex;
+    flex-direction:column;
+    gap:15px;
+}
+input,select{
+    padding:12px;
+    border-radius:8px;
+    border:1px solid #ccc;
+}
+form button{
+    padding:12px;
+    background:#0d47a1;
+    color:white;
+    border:none;
+    border-radius:8px;
+    cursor:pointer;
+}
+
+/* FLOATING WHATSAPP */
+.whatsapp{
+    position:fixed;
+    bottom:20px;
+    right:20px;
+    background:#25d366;
+    color:white;
+    padding:16px;
+    border-radius:50%;
+    font-size:22px;
+    text-decoration:none;
+    box-shadow:0 5px 15px rgba(0,0,0,0.3);
+    animation:pulse 1.5s infinite;
+}
+
+/* ANIMATIONS */
+@keyframes slideDown{
+    from{transform:translateY(-50px);opacity:0;}
+    to{transform:translateY(0);opacity:1;}
+}
+@keyframes scrollReview{
+    0%{transform:translateX(0);}
+    100%{transform:translateX(-100%);}
+}
+@keyframes pulse{
+    0%{box-shadow:0 0 0 0 rgba(37,211,102,0.7);}
+    70%{box-shadow:0 0 0 15px rgba(37,211,102,0);}
+    100%{box-shadow:0 0 0 0 rgba(37,211,102,0);}
+}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+    .hero h1{font-size:32px;}
+}
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+    <h1>Ad Maths & English Academy</h1>
+    <p>CBSE & JAC | Hindi & English Medium</p>
+    <button onclick="document.getElementById('admission').scrollIntoView()">Take Admission</button>
+</div>
+
+<!-- ABOUT -->
+<section>
+    <h2>About Us</h2>
+    <p>Expert coaching for Mathematics & Spoken English with smart teaching methods and personal guidance.</p>
+</section>
+
+<!-- COURSES -->
+<section>
+    <h2>Our Courses</h2>
+    <div class="card-container">
+        <div class="card">
+            <h3>Mathematics</h3>
+            <p>Class 6 to 12</p>
+        </div>
+        <div class="card">
+            <h3>English Spoken</h3>
+            <p>Grammar & Communication</p>
+        </div>
+    </div>
+</section>
+
+<!-- FREE DEMO -->
+<section class="demo">
+    🎉 2 Days Free Demo Classes Available 🎉
+</section>
+
+<!-- REVIEWS -->
+<section>
+    <h2>Student Reviews</h2>
+    <div class="review-wrapper">
+        <div class="review-container">
+            <div class="review">⭐ Excellent teaching method!</div>
+            <div class="review">⭐ My maths improved a lot!</div>
+            <div class="review">⭐ Best English speaking classes!</div>
+            <div class="review">⭐ Friendly and supportive teacher!</div>
+            <div class="review">⭐ Highly recommended academy!</div>
+        </div>
+    </div>
+</section>
+
+<!-- ADMISSION FORM -->
+<section id="admission">
+    <h2>Admission Form</h2>
+    <form onsubmit="sendToWhatsApp(event)">
+        <input type="text" id="name" placeholder="Student Name" required>
+        <input type="tel" id="phone" placeholder="Phone Number" required>
+        <select id="course">
+            <option>Mathematics</option>
+            <option>English Spoken</option>
+        </select>
+        <button type="submit">Submit & Contact</button>
+    </form>
+</section>
+
+<!-- FLOATING WHATSAPP -->
+<a href="https://wa.me/918340381167" class="whatsapp" target="_blank">💬</a>
+
+<script>
+function sendToWhatsApp(e){
+    e.preventDefault();
+    let name=document.getElementById("name").value;
+    let phone=document.getElementById("phone").value;
+    let course=document.getElementById("course").value;
+
+    let message=`New Admission:%0AName: ${name}%0APhone: ${phone}%0ACourse: ${course}`;
+    window.open(`https://wa.me/918340381167?text=${message}`,'_blank');
+}
+</script>
+
+</body>
+</html>
